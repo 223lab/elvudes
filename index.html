@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="description" content="Elvudes Whistle No. 01. A 3D printed whistle. Top and bottom have 2 distinct sounds, and it's completely modular for mix and match colours.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Elvudes — Whistle No. 01</title>
+    <link type="text/css" href="styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="announce">Complimentary shipping over $120 · Numbered, small-batch runs</p>
+      <div class="bar">
+        <a class="wordmark" href="#top">elvudes</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="product">
+        <!-- ── 3D stage ─────────────────────────────────────────── -->
+        <div class="stage">
+          <div class="stage-head">
+            <span class="stage-label">No. 01 — interactive</span>
+            <span class="stage-hint">Drag to orbit · scroll to zoom · hover on hotspots to view closer </span>
+          </div>
+
+          <div class="viewer">
+            <model-viewer id="model" src="Assignment2.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="aces" poster="poster.webp" min-camera-orbit="auto auto 0.1m" max-camera-orbit="auto auto 1.2m" max-field-of-view="30deg" shadow-intensity="1.29" animation-name="Action1" exposure="0.9" shadow-softness="1" camera-orbit="131.8deg 52.52deg 0.246m" camera-target="0.024m 0.0612m -0.0185m" field-of-view="30deg" interpolation-decay="100">
+              <button class="Hotspot" slot="hotspot-1" data-position="0.02467 0.06855 -0.01413" data-normal="0 1 0" data-view="turbine" onclick="turbineMove(true)" aria-label="Turbine — play the turbine animation">
+                <span class="HotspotAnnotation" data-tag="Spin">Turbine</span>
+              </button>
+              <button class="Hotspot" slot="hotspot-2" data-position="0.04333 0.06255 -0.03878" data-normal="1 0 0" data-view="hinge" onclick="hingeMove(true)" aria-label="Hinge — play the top rotate animation">
+                <span class="HotspotAnnotation" data-tag="Rotate">Hinge</span>
+              </button>
+              <button class="Hotspot" slot="hotspot-3" data-position="0.02133 0.06311 -0.05322" data-normal="0 0 -1" data-view="windway" onclick="windwayMove()" aria-label="Windway — look closer at the windway">
+                <span class="HotspotAnnotation" data-tag="Look">Windway</span>
+              </button>
+
+              <div class="progress-bar hide" slot="progress-bar">
+                <div class="update-bar"></div>
+              </div>
+
+              <button slot="ar-button" id="ar-button">View in your space</button>
+            </model-viewer>
+
+            <p class="viewer-note" id="viewerNote" hidden>
+            </p>
+          </div>
+
+        </div>
+
+        <!-- ── Purchase panel ───────────────────────────────────── -->
+        <div class="info">
+          <p class="eyebrow">Elvudes · Whistle No. 01</p>
+          <h1>Elvudes Whistle</h1>
+          <p class="lede">A 3D printed whistle. Top and bottom have 2 distinct sounds, and it's completely modular for mix and match colours.</p>
+
+          <div class="price-row">
+            <span class="price">$6</span>
+            <span class="price-note">SGD · shipping not included</span>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span class="field-label">Finish</span>
+              <span class="field-value" id="finishName">Noir</span>
+            </div>
+            <div class="swatches" role="group" aria-label="Finish">
+              <button class="swatch is-active" style="--c1:#1b1416; --c2:#a8224a" data-variant="v1" data-name="Noir" aria-pressed="true" aria-label="Noir — black shell, magenta plate"></button>
+              <button class="swatch" style="--c1:#cdb6e2; --c2:#6a932b" data-variant="v2" data-name="Lilac" aria-pressed="false" aria-label="Lilac — lilac shell, olive plate"></button>
+              <button class="swatch" style="--c1:#1c7396; --c2:#8c1720" data-variant="v3" data-name="Marine" aria-pressed="false" aria-label="Marine — blue shell, deep red plate"></button>
+            </div>
+          </div>
+
+          <div class="animations">
+            <span class="controls-label" id="viewsLabel">Views</span>
+            <div class="controls-row" role="group" aria-labelledby="viewsLabel">
+              <button class="ctrl" onclick="showView('top')">Top</button>
+              <button class="ctrl" onclick="showView('side')">Side</button>
+              <button class="ctrl" onclick="showView('angled')">Angled</button>
+            </div>
+          </div>
+
+          <div class="animations">
+            <span class="controls-label" id="animationsLabel">Animations</span>
+            <div class="controls-row" role="group" aria-labelledby="animationsLabel">
+              <button class="ctrl" onclick="turbineMove()">Turbine</button>
+              <button class="ctrl" onclick="hingeMove()">Hinge</button>
+              <button class="ctrl" onclick="explodeIt()">Explode it</button>
+              <button class="ctrl ctrl-ghost" onclick="resetView()">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <!-- Loads <model-viewer> for browsers: -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  </body>
+</html>
